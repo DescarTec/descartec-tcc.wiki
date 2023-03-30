@@ -70,7 +70,7 @@ Para instalar o Docker no Linux, você pode seguir os seguintes passos, dependen
 Para rodar o projeto poderá simplesmente buildar o projeto em uma IDE como por exemplo o Visual Studio 2022, Jet Brains Rider 2022, entre outros. Porém a aplicação já vem preparada para utilização do Docker que é uma plataforma de virtualização de aplicativos que permite criar, executar e gerenciar contêineres de software.
 
 ### Docker
-Após a instalação correta de todas as dependências poderá executar o projeto no diretório `/backend` e executar o comando `docker-compose up -d` que estará lendo o docker-compose.yml que permite definir e executar múltiplos contêineres Docker como uma aplicação.
+Após a instalação correta de todas as dependências poderá executar o projeto no diretório `/backend` e executar o comando `docker network create descartec-network` somente na primeira vez. Para executar utilize o comando `docker-compose up -d` que estará lendo o docker-compose.yml que permite definir e executar múltiplos contêineres Docker como uma aplicação.
 
 Aqui vai uma breve explicação sobre o nosso docker-compose.yml
 
