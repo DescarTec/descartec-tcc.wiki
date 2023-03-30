@@ -66,10 +66,10 @@ Para instalar o Docker no Linux, você pode seguir os seguintes passos, dependen
 4. Inicie o Docker: `sudo systemctl start docker`
 5. Verifique se o Docker foi instalado corretamente: `sudo docker run hello-world`
 
-## Execução
+# Execução
 Para rodar o projeto poderá simplesmente buildar o projeto em uma IDE como por exemplo o Visual Studio 2022, Jet Brains Rider 2022, entre outros. Porém a aplicação já vem preparada para utilização do Docker que é uma plataforma de virtualização de aplicativos que permite criar, executar e gerenciar contêineres de software.
 
-### Docker
+## Docker
 Após a instalação correta de todas as dependências poderá executar o projeto no diretório `/backend` e executar o comando `docker network create descartec-network` somente na primeira vez. Para executar utilize o comando `docker-compose up -d` que estará lendo o docker-compose.yml que permite definir e executar múltiplos contêineres Docker como uma aplicação.
 
 Aqui vai uma breve explicação sobre o nosso docker-compose.yml
@@ -82,10 +82,10 @@ Uma rede externa chamada "descartec-network" é definida para que os contêinere
 O comando "restart: unless-stopped" é definido para que os contêineres sejam reiniciados automaticamente, a menos que sejam explicitamente parados ou removidos.
 Em resumo, esse arquivo de configuração do Docker Compose define uma aplicação que consiste em dois contêineres: um contêiner que executa um aplicativo .NET e outro contêiner que executa um banco de dados MySQL, com as configurações e volumes necessários para que os contêineres possam se comunicar e persistir dados.
 
-#### API
+### API
 Agora poderá acessar em seu navegador a interface do Swagger em http://localhost:5004/swagger/index.html
 
-#### MySql
+### MySql
 Você também poderá iniciar sua conexao com o MySql na porta 3308
 Para acessar o MySQL através do MySQL Workbench, siga os seguintes passos:
 Abra o MySQL Workbench e clique em "Nova Conexão" na tela inicial.
@@ -106,11 +106,11 @@ Lembre-se de que para se conectar ao MySQL, é necessário que o serviço esteja
 
 ![image](https://user-images.githubusercontent.com/78824150/228900430-3cf7ecd8-95b6-4426-82b6-9c87600556ee.png)
 
-## Desenvolvimento
+# Desenvolvimento
 
-### Dependências 
+## Dependências 
 
-#### EntityFrameworkCore nugget package
+### EntityFrameworkCore nugget package
 Entity Framework Core (EF Core) é um Object-Relational Mapping (ORM) framework open-source desenvolvido pela Microsoft e disponível como um pacote NuGet. Ele permite que desenvolvedores trabalhem com dados em um banco de dados relacional usando objetos .NET e LINQ (Language Integrated Query) em vez de escrever SQL diretamente.
 O pacote NuGet do EF Core inclui as bibliotecas necessárias para criar e gerenciar um modelo de dados usando classes .NET, além de fornecer recursos como migrações de banco de dados, mapeamento de relacionamento de objeto-relacional e consultas LINQ. Ele suporta vários provedores de banco de dados, incluindo SQL Server, MySQL, PostgreSQL e SQLite, permitindo que os desenvolvedores escolham o banco de dados que melhor se adequa às suas necessidades.
 Ao usar o Entity Framework Core, os desenvolvedores podem focar na lógica de negócios de suas aplicações, em vez de se preocupar com as complexidades de como os dados são armazenados e recuperados no banco de dados. Isso pode levar a um desenvolvimento mais rápido e eficiente, bem como a um código mais limpo e organizado.
