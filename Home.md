@@ -17,3 +17,9 @@ O desenvolvimento da aplicação web conta com o uso de diversas tecnologias, ta
 * ASP.NET Core: plataforma de desenvolvimento da Microsoft para criação de aplicativos web em C#, oferecendo alta performance e segurança.
 * Angular: framework JavaScript desenvolvido pelo Google para construção de interfaces de usuário dinâmicas e reutilizáveis em aplicações web.
 * MySQL: sistema de gerenciamento de banco de dados relacional open source, amplamente utilizado em aplicações web.
+
+## FUNCIONALIDADES
+
+ - **notificar por e-mail**: envia notificações por e-mail aos usuários cadastrados, informando quando o cata-bagulho saiu para coleta.
+ - **Cadastro de usuário**: o usuário pode criar uma conta na aplicação para receber as notificações personalizadas e salvar suas informações para facilitar o descarte de resíduos.
+ - **Consulta de informações**: a aplicação disponibiliza informações úteis sobre os tipos de resíduos e como descartá-los corretamente, além de dicas para o descarte consciente.
