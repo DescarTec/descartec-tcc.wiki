@@ -20,7 +20,7 @@ O desenvolvimento da aplicação web conta com o uso de diversas tecnologias, ta
 
 ## FUNCIONALIDADES
 
- - **notificar por e-mail**: envia notificações por e-mail aos usuários cadastrados, informando quando o cata-bagulho saiu para coleta.
+ - **Notificar por e-mail**: envia notificações por e-mail aos usuários cadastrados, informando quando o cata-bagulho saiu para coleta.
  - **Cadastro de usuário**: o usuário pode criar uma conta na aplicação para receber as notificações personalizadas e salvar suas informações para facilitar o descarte de resíduos.
  - **Consulta de informações**: a aplicação disponibiliza informações úteis sobre os tipos de resíduos e como descartá-los corretamente, além de dicas para o descarte consciente.
 
