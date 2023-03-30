@@ -91,7 +91,7 @@ Para acessar o MySQL através do MySQL Workbench, siga os seguintes passos:
 Abra o MySQL Workbench e clique em "Nova Conexão" na tela inicial.
 Na tela "Nova Conexão", preencha os seguintes campos:
 
-- Hostname: host.docker.internal (Também pode  ser usado o comando `ip addr show`no Linux ou `ipconfig` no Windows para pegar o endereço Endereço IPv4. Procure pelo campo IPAddress)
+- Hostname: host.docker.internal (Também pode  ser usado o comando `ip addr show`no Linux ou `ipconfig` no Windows para pegar o endereço Endereço IPv4.)
 - Port: 3308
 - Username: descartec
 - Password: bob@123
@@ -105,3 +105,19 @@ Agora você deve estar conectado ao MySQL e pode explorar os bancos de dados, ta
 Lembre-se de que para se conectar ao MySQL, é necessário que o serviço esteja em execução na porta definida e que o nome de usuário e senha sejam válidos para o banco de dados que você deseja acessar.
 
 ![image](https://user-images.githubusercontent.com/78824150/228900430-3cf7ecd8-95b6-4426-82b6-9c87600556ee.png)
+
+## Desenvolvimento
+
+### Dependências 
+
+#### EntityFrameworkCore nugget package
+Entity Framework Core (EF Core) é um Object-Relational Mapping (ORM) framework open-source desenvolvido pela Microsoft e disponível como um pacote NuGet. Ele permite que desenvolvedores trabalhem com dados em um banco de dados relacional usando objetos .NET e LINQ (Language Integrated Query) em vez de escrever SQL diretamente.
+O pacote NuGet do EF Core inclui as bibliotecas necessárias para criar e gerenciar um modelo de dados usando classes .NET, além de fornecer recursos como migrações de banco de dados, mapeamento de relacionamento de objeto-relacional e consultas LINQ. Ele suporta vários provedores de banco de dados, incluindo SQL Server, MySQL, PostgreSQL e SQLite, permitindo que os desenvolvedores escolham o banco de dados que melhor se adequa às suas necessidades.
+Ao usar o Entity Framework Core, os desenvolvedores podem focar na lógica de negócios de suas aplicações, em vez de se preocupar com as complexidades de como os dados são armazenados e recuperados no banco de dados. Isso pode levar a um desenvolvimento mais rápido e eficiente, bem como a um código mais limpo e organizado.
+
+Há dois comandos principais utilizados no nosso desenvolvimento. São eles: `Add-Migration` e `Update-Database`.
+O comando `Add-Migration` é usado para criar uma nova migração no projeto. Migrações são usadas para modificar o esquema do banco de dados para refletir alterações no modelo de dados da aplicação. O comando `Add-Migration` cria um arquivo de classe C# que descreve as alterações a serem aplicadas no banco de dados.
+Por exemplo, o comando `Add-Migration AddUserTable` criará um arquivo de classe C# que descreve a criação da tabela "User" no banco de dados.
+O comando `Update-Database` é usado para aplicar as migrações pendentes no banco de dados. Ele aplica todas as migrações que ainda não foram aplicadas, na ordem em que foram criadas. Por exemplo, se existem duas migrações pendentes, "Migration1" e "Migration2", o comando "Update-Database" aplicará "Migration1" e depois "Migration2".
+O comando `Update-Database` atualiza o esquema do banco de dados para refletir as alterações descritas nas migrações. Por exemplo, se a migração `AddUserTable` foi criada usando o comando `Add-Migration` e ainda não foi aplicada no banco de dados, o comando `Update-Database` irá aplicar essa migração, criando a tabela "User" no banco de dados.
+Em resumo, o comando `Add-Migration` é usado para criar migrações que descrevem alterações no modelo de dados da aplicação, enquanto o comando `Update-Database` é usado para aplicar essas migrações no banco de dados e atualizar seu esquema. Ambos os comandos são extremamente úteis para gerenciar o ciclo de vida do banco de dados em uma aplicação que usa o Entity Framework Core.
