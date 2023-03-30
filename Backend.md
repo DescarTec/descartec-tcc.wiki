@@ -88,16 +88,15 @@ Agora poderá acessar em seu navegador a interface do Swagger em http://localhos
 #### MySql
 Você também poderá iniciar sua conexao com o MySql na porta 3308
 Para acessar o MySQL através do MySQL Workbench, siga os seguintes passos:
-
 Abra o MySQL Workbench e clique em "Nova Conexão" na tela inicial.
-
 Na tela "Nova Conexão", preencha os seguintes campos:
 
-Hostname:       host.docker.internal (Também pode  ser usado o comando `docker inspect <container_id>` para pegar o host da sua máquina Docker)
-Port:           3308
-Username:       descartec
-Password:       bob@123
-Default Schema: descartec
+- Hostname: host.docker.internal (Também pode  ser usado o comando `docker inspect <container_id>` para pegar o host da sua máquina Docker. Procure pelo campo IPAddress)
+- Port: 3308
+- Username: descartec
+- Password: bob@123
+- Default Schema: descartec
+
 
 *caso ache necessário, poderá alterar senha e username no arquivo startup.sql antes de rodar o docker
 
