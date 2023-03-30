@@ -91,7 +91,7 @@ Para acessar o MySQL através do MySQL Workbench, siga os seguintes passos:
 Abra o MySQL Workbench e clique em "Nova Conexão" na tela inicial.
 Na tela "Nova Conexão", preencha os seguintes campos:
 
-- Hostname: host.docker.internal (Também pode  ser usado o comando `docker inspect <container_id>` para pegar o host da sua máquina Docker. Procure pelo campo IPAddress)
+- Hostname: host.docker.internal (Também pode  ser usado o comando `ip addr show`no Linux ou `ipconfig` no Windows para pegar o endereço Endereço IPv4. Procure pelo campo IPAddress)
 - Port: 3308
 - Username: descartec
 - Password: bob@123
