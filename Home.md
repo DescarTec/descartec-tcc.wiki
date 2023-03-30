@@ -9,3 +9,11 @@ O repositório Git armazena o código fonte do TCC de uma aplicação web que pr
 - Guilherme Mauricio
 - Jackson Brito
 - [Nicolas Buscarini](https://github.com/NicolasBuscarini)
+
+## Tecnologias utilizadas
+
+O desenvolvimento da aplicação web conta com o uso de diversas tecnologias, tais como:
+
+- ASP.NET Core: plataforma de desenvolvimento da Microsoft para criação de aplicativos web em C#, oferecendo alta performance e segurança.
+- Angular: framework JavaScript desenvolvido pelo Google para construção de interfaces de usuário dinâmicas e reutilizáveis em aplicações web.
+- MySQL: sistema de gerenciamento de banco de dados relacional open source, amplamente utilizado em aplicações web.
