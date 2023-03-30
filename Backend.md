@@ -108,6 +108,13 @@ Lembre-se de que para se conectar ao MySQL, é necessário que o serviço esteja
 
 # Desenvolvimento
 
+## Design-Pattern
+O nosso projeto utiliza um padrão de design conhecido como "MVC" (Model-View-Controller), que é amplamente utilizado em aplicações web. Esse padrão separa a aplicação em três camadas distintas: Model, View e Controller.
+Na nossa implementação, a camada "Controller" é única e exclusivamente responsável por receber e devolver os dados da forma esperada. Essa camada é responsável por receber as requisições HTTP e manipulá-las adequadamente, garantindo que os dados sejam processados corretamente e devolvidos ao usuário na forma esperada. Isso ajuda a manter a interface do usuário separada do código de negócio e simplifica o processo de desenvolvimento.
+A camada "Service" é responsável por toda a lógica do código. Essa camada é responsável por implementar a lógica de negócio, processar os dados recebidos da camada "Controller" e interagir com a camada "Repository". Ela ajuda a manter o código da aplicação limpo e organizado, garantindo que cada camada tenha uma responsabilidade clara e bem definida.
+A camada "Repository" é responsável pela comunicação com o banco de dados. Essa camada é responsável por implementar as operações de CRUD (criação, leitura, atualização e exclusão) do banco de dados, permitindo que a camada "Service" se concentre na lógica de negócio. Além disso, a camada "Repository" ajuda a garantir a segurança e integridade dos dados, evitando que usuários mal-intencionados acessem ou modifiquem dados que não deveriam.
+Em resumo, a nossa implementação utiliza um padrão de design MVC, com uma camada "Controller" responsável pela interface do usuário, uma camada "Service" responsável pela lógica de negócio e uma camada "Repository" responsável pela comunicação com o banco de dados. Isso ajuda a manter o código organizado, limpo e fácil de manter, além de garantir a segurança e integridade dos dados.
+
 ## Dependências 
 
 ### EntityFrameworkCore nugget package
