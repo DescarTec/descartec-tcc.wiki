@@ -10,7 +10,7 @@ O repositório Git armazena o código fonte do TCC de uma aplicação web que pr
 - Jackson Brito
 - [Nicolas Buscarini](https://github.com/NicolasBuscarini)
 
-## Tecnologias utilizadas
+## TECNOLOGIAS
 
 O desenvolvimento da aplicação web conta com o uso de diversas tecnologias, tais como:
 
