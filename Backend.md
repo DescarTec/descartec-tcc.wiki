@@ -84,6 +84,7 @@ Em resumo, esse arquivo de configuração do Docker Compose define uma aplicaç�
 
 ### API
 Agora poderá acessar em seu navegador a interface do Swagger em http://localhost:5004/swagger/index.html
+![image](https://user-images.githubusercontent.com/78824150/229097513-4067a0a8-11fe-4bd0-bf76-10375004ffb9.png)
 
 ### MySql
 Você também poderá iniciar sua conexao com o MySql na porta 3308
