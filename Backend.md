@@ -81,7 +81,7 @@ O serviço "descartecbase" é criado a partir de um Dockerfile definido localmen
 Uma rede externa chamada "descartec-network" é definida para que os contêineres possam se comunicar entre si.
 O comando "restart: unless-stopped" é definido para que os contêineres sejam reiniciados automaticamente, a menos que sejam explicitamente parados ou removidos.
 Em resumo, esse arquivo de configuração do Docker Compose define uma aplicação que consiste em dois contêineres: um contêiner que executa um aplicativo .NET e outro contêiner que executa um banco de dados MySQL, com as configurações e volumes necessários para que os contêineres possam se comunicar e persistir dados.
-Para rodar sem erros na aplicação deverá criar um certificado SSL [certificado](https://github.com/DescarTec/descartec-tcc/wiki/Backend/#certificados)
+Para rodar sem erros na aplicação deverá criar um certificado SSL [certificado](#certificados)
 
 ### API
 Agora poderá acessar em seu navegador a interface do Swagger em http://localhost:5004/swagger/index.html
