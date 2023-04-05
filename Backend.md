@@ -84,7 +84,7 @@ Em resumo, esse arquivo de configuração do Docker Compose define uma aplicaç�
 Para rodar sem erros na aplicação deverá criar um certificado SSL [certificado](#certificados)
 
 ### API
-Agora poderá acessar em seu navegador a interface do Swagger em http://localhost:5004/swagger/index.html
+Agora poderá acessar em seu navegador a interface do Swagger em http://localhost:5004/swagger/index.html ou https://localhost:5005/swagger/index.html
 ![image](https://user-images.githubusercontent.com/78824150/229097513-4067a0a8-11fe-4bd0-bf76-10375004ffb9.png)
 
 ### MySql
