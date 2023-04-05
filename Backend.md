@@ -76,7 +76,7 @@ Aqui vai uma breve explicação sobre o nosso docker-compose.yml
 
 A versão usada do Docker Compose é a 3.
 Há dois serviços definidos: "dotnet-sdk" e "descartecbase".
-O serviço "dotnet-sdk" é baseado em uma imagem existente do Docker e tem um nome de container definido como "descartecapi". Ele expõe a porta 80 do contêiner e a mapeia para a porta 5004 do host. Também tem um volume definido, que mapeia a pasta "Properties" do host para a pasta "/usr/share/app/Properties" do contêiner.
+O serviço "dotnet-sdk" é baseado em uma imagem existente do Docker e tem um nome de container definido como "descartecapi". Ele expõe a porta 80 do contêiner e a mapeia para a porta 5004 do host, e o mesmo acontece com a porta 443 para 5005. Também tem um volume definido, que mapeia a pasta "Properties" do host para a pasta "/usr/share/app/Properties" do contêiner.
 O serviço "descartecbase" é criado a partir de um Dockerfile definido localmente e tem um nome de container definido como "descartecdb". Ele expõe a porta 3308 do contêiner e a mapeia para a porta 3309 do host. Também tem um volume definido, que mapeia a pasta ".mysql-data/_data" do host para a pasta "/var/lib/mysql" do contêiner. Além disso, ele possui variáveis de ambiente definidas para configurar o banco de dados MySQL que será executado dentro do contêiner.
 Uma rede externa chamada "descartec-network" é definida para que os contêineres possam se comunicar entre si.
 O comando "restart: unless-stopped" é definido para que os contêineres sejam reiniciados automaticamente, a menos que sejam explicitamente parados ou removidos.
@@ -108,6 +108,23 @@ Lembre-se de que para se conectar ao MySQL, é necessário que o serviço esteja
 ![image](https://user-images.githubusercontent.com/78824150/228900430-3cf7ecd8-95b6-4426-82b6-9c87600556ee.png)
 
 # Desenvolvimento
+
+## Certificados
+Para utilizar https é necessário instalar um certificado.
+Para criar um certificado autoassinado com OpenSSL, siga os seguintes passos:
+Certifique-se de que o OpenSSL esteja instalado em sua máquina. Você pode verificar digitando o comando `openssl version` no terminal.
+Caso não tenha, você pode instalar a [página oficial do OpenSSL](https://www.openssl.org/source/). Execute o instalador e siga as instruções para concluir a instalação. Certifique-se de selecionar a opção "Adicionar OpenSSL à variável de ambiente PATH" durante o processo de instalação.
+
+Após a instalação, você deve adicionar o diretório onde o OpenSSL está instalado ao caminho do sistema para que ele possa ser acessado em qualquer diretório.
+Execute o seguinte comando para gerar a chave privada:
+`openssl genrsa -out server.key 2048`
+Este comando irá gerar uma chave privada com o nome "server.key" e o tamanho de 2048 bits.
+Em seguida, execute o seguinte comando para gerar o certificado autoassinado:
+`openssl req -new -x509 -sha256 -key server.key -out server.crt -days 3650`
+Este comando irá criar um certificado autoassinado com o nome "server.crt" que será válido por 10 anos (3650 dias).
+Após isto, executar o seguite comando:
+`openssl pkcs12 -export -out server.pfx -inkey server.key -in server.crt`
+isto irá gerar o arquivo server.pfx que será usado na nossa aplicação. Estamos configurados para receber este certificado no diretório `"...\descartec-tcc\backend\DescarTec.Api\server.pfx"`
 
 ## Design-Pattern
 Em nosso projeto, utilizamos uma abordagem baseada no Domain Driven Design (DDD), que tem como objetivo principal desenvolver uma modelagem de domínio rico e complexo. A arquitetura é dividida em camadas distintas, sendo a camada do Controller exclusivamente responsável por receber e devolver os dados na forma esperada. A camada do Service é responsável por implementar toda a lógica de negócio específica do domínio, enquanto a camada do Repository é responsável por fornecer uma infraestrutura técnica para persistir os dados do domínio.
