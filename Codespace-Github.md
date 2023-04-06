@@ -66,6 +66,7 @@ será necessario criar um [certificado](https://github.com/DescarTec/descartec-t
 
 por fim execute o comando `docker-compose descartecbase` `dotnet ef database update` `docker-compose descartecbase`
 
+
 ## Erros Comuns
 - permissões na pasta 📂/workspaces/descartec-tcc/backend/DescarTec.Api/.mysql-data/_data/#innodb_temp 
 
@@ -76,3 +77,34 @@ você pode remover esta pasta e resetar o BD utilizando este comando: `sudo rm -
 - versão do dotnet ef ao executar `dotnet ef database update`
 
 execute `dotnet new tool-manifest` no diretório do .csproj e depois `dotnet tool install dotnet-ef --version 6.0.0 --local` para instalar a versão correta do dotnet tools 
+
+------
+
+- conexão com o banco de dados 
+```
+MySqlConnector.MySqlException (0x80004005): Unable to connect to any of the specified MySQL hosts.
+   at MySqlConnector.Core.ServerSession.ConnectAsync(ConnectionSettings cs, MySqlConnection connection, Int32 startTickCount, ILoadBalancer loadBalancer, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ServerSession.cs:line 433
+```
+
+certifique que seu appsetings.json  
+o erro pode estar no campo "DefaultConnection" segue um exmplo:
+```
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "server=localhost;userid=descartec;pwd=bob@123;port=3308;database=descartec;sslmode=none;AllowPublicKeyRetrieval=True;"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft": "Warning",
+      "Microsoft.Hosting.Lifetime": "Information"
+    }
+  },
+  "AllowedHosts": "*",
+  "JWT": {
+    "ValidAudience": "https://144.22.138.210:5005",
+    "ValidIssuer": "http://144.22.138.210:5004",
+    "Secret": "fedaf7d8863b48e197b9287d492b708e"
+  }
+}
+```
