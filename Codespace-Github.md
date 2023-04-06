@@ -1,5 +1,6 @@
 # Introdução
 
+Aqui está um codespace de exemplo para a aplicação
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://nicolasbuscarini-supreme-train-x4pqrxv4jj73vw75.github.dev/)
 
 # Execução
