@@ -65,7 +65,12 @@ ADD startup.sql /docker-entrypoint-initdb.d
 
 será necessario criar um [certificado](https://github.com/DescarTec/descartec-tcc/wiki/Backend#certificados)
 
-por fim execute o comando `docker-compose descartecbase` `dotnet ef database update` `docker-compose descartecbase`
+por fim execute os comandos a seguir 
+```
+docker-compose descartecbase 
+dotnet ef database update
+docker-compose descartecbase
+```
 
 
 ## Erros Comuns
