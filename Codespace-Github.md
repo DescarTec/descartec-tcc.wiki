@@ -21,6 +21,18 @@ criar um network `docker network create descartec-network`
 será necessário comentar este trecho de código backend/Descartec.Api/Program.cs:
 ![image](https://user-images.githubusercontent.com/78824150/230351005-cb6e207a-2da9-41f0-9fa7-e427a8b1b0fe.png)
 
+Tambem ainda na Programs.cs substituir o cor com o endereço do seu codespace conforme o exemplo abaixo: 
+```
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(name: myAllowSpecificOrigins,
+        policyBuilder =>
+        {
+            policyBuilder.WithOrigins("https://nicolasbuscarini-supreme-train-x4pqrxv4jj73vw75-5004.preview.app.github.dev");
+        });
+});
+```
+
 Alterar o backend/Descartec.Api/Dockerfile
 ```
 FROM mcr.microsoft.com/dotnet/sdk:6.0.202-bullseye-slim-amd64 AS base
