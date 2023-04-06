@@ -1,0 +1,35 @@
+# Introdução
+
+# Execução
+criar um network `docker network create descartec-network`
+
+será necessário comentar este trecho de código backend/Descartec.Api/Program.cs:
+![image](https://user-images.githubusercontent.com/78824150/230351005-cb6e207a-2da9-41f0-9fa7-e427a8b1b0fe.png)
+
+Alterar o backend/Descartec.Api/Dockerfile
+```
+FROM mcr.microsoft.com/dotnet/sdk:6.0.202-bullseye-slim-amd64 AS base
+
+WORKDIR /usr/share/app
+COPY . .
+
+#CMD ["/bin/sh", "-ec", "while :; do echo '.'; sleep 6 ; done"]
+
+
+RUN dotnet build
+
+
+WORKDIR /usr/share/app/bin/Debug/net6.0
+
+EXPOSE 80
+EXPOSE 443
+
+ENTRYPOINT ["dotnet", "DescarTec.Api.dll"]
+```
+
+e em backend/Descartec.Api/Dockerfile-db :
+```FROM mysql/mysql-server:8.0.20
+EXPOSE 3308
+ADD startup.sql /docker-entrypoint-initdb.d```
+
+será necessario criar um [certificado](https://github.com/DescarTec/descartec-tcc/wiki/Backend#certificados)
