@@ -1,6 +1,7 @@
 # Introdução
 
 Aqui está um codespace de exemplo para a aplicação
+
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://nicolasbuscarini-supreme-train-x4pqrxv4jj73vw75.github.dev/)
 
 # Execução
@@ -108,3 +109,5 @@ o erro pode estar no campo "DefaultConnection" segue um exmplo:
   }
 }
 ```
+
+------
