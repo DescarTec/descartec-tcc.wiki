@@ -70,6 +70,8 @@ por fim execute o comando `docker-compose descartecbase` `dotnet ef database upd
 
 você pode remover esta pasta e resetar o BD utilizando este comando: `sudo rm -r <diretório /.mysql-data>`
 
+------
+
 - versão do dotnet ef ao executar `dotnet ef database update`
 
 execute `dotnet new tool-manifest` no diretório do .csproj e depois `dotnet tool install dotnet-ef --version 6.0.0 --local` para instalar a versão correta do dotnet tools 
