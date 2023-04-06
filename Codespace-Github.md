@@ -12,6 +12,7 @@ sudo apt-get install -y apt-transport-https
 sudo apt-get update
 sudo apt-get install -y dotnet-sdk-6.0
 ```
+após isso verifique se foi instalado neste 
 
 criar um network `docker network create descartec-network`
 
@@ -47,6 +48,8 @@ ADD startup.sql /docker-entrypoint-initdb.d
 ```
 
 será necessario criar um [certificado](https://github.com/DescarTec/descartec-tcc/wiki/Backend#certificados)
+
+por fim execute o comando `dotnet ef database update`
 
 ## Erros Comuns
 - permissões na pasta 📂/workspaces/descartec-tcc/backend/DescarTec.Api/.mysql-data/_data/#innodb_temp 
