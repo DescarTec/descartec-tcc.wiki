@@ -1,6 +1,18 @@
 # Introdução
 
 # Execução
+
+vamos precisar instalar o dotnet 6.0. Execute esses comando um de cada vez:
+```
+wget https://packages.microsoft.com/config/ubuntu/20.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
+sudo dpkg -i packages-microsoft-prod.deb
+
+sudo apt-get update
+sudo apt-get install -y apt-transport-https
+sudo apt-get update
+sudo apt-get install -y dotnet-sdk-6.0
+```
+
 criar um network `docker network create descartec-network`
 
 será necessário comentar este trecho de código backend/Descartec.Api/Program.cs:
@@ -28,12 +40,14 @@ ENTRYPOINT ["dotnet", "DescarTec.Api.dll"]
 ```
 
 e em backend/Descartec.Api/Dockerfile-db :
-```FROM mysql/mysql-server:8.0.20
+```
+FROM mysql/mysql-server:8.0.20
 EXPOSE 3308
-ADD startup.sql /docker-entrypoint-initdb.d```
+ADD startup.sql /docker-entrypoint-initdb.d
+```
 
 será necessario criar um [certificado](https://github.com/DescarTec/descartec-tcc/wiki/Backend#certificados)
 
 ## Erros Comuns
 - permissões na pasta 📂/workspaces/descartec-tcc/backend/DescarTec.Api/.mysql-data/_data/#innodb_temp 
-você pode remover esta pasta e resetar o BD utilizando este comando: `sudo rm -r`
+você pode remover esta pasta e resetar o BD utilizando este comando: `sudo rm -r <diretório /.mysql-data>`
