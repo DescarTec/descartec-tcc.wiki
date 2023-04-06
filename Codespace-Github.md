@@ -33,3 +33,7 @@ EXPOSE 3308
 ADD startup.sql /docker-entrypoint-initdb.d```
 
 será necessario criar um [certificado](https://github.com/DescarTec/descartec-tcc/wiki/Backend#certificados)
+
+## Erros Comuns
+- permissões na pasta 📂/workspaces/descartec-tcc/backend/DescarTec.Api/.mysql-data/_data/#innodb_temp 
+você pode remover esta pasta e resetar o BD utilizando este comando: `sudo rm -r`
