@@ -34,5 +34,9 @@ Este comando iniciará o servidor de desenvolvimento do Angular em http://localh
 
 # GitHub Pages
 
-O Github Pages é um serviço de hospedagem de sites gratuito que permite que desenvolvedores hospedem seus sites estáticos diretamente em seus repositórios Github. Isso significa que você pode implantar um aplicativo Angular em Github Pages e torná-lo acessível publicamente na web sem precisar se preocupar com hospedagem e servidores dedicados.
-a branch separada para os deploys foi [gh-pages](https://github.com/DescarTec/descartec-tcc/tree/gh-pages). O comando para iniciar deploy é o seguinte : `ng deploy --base-href=https://descartec.github.io/descartec-tcc/` , sendo possivel a vizualização na pagina [dployments](https://github.com/DescarTec/descartec-tcc/deployments/activity_log?environment=github-pages) e acessado por https://descartec.github.io/descartec-tcc/
+O GitHub Pages é um serviço gratuito de hospedagem de sites estáticos que permite que desenvolvedores hospedem seus sites diretamente em seus repositórios GitHub. Isso significa que você pode implantar um aplicativo Angular no GitHub Pages e torná-lo acessível publicamente na web sem precisar se preocupar com hospedagem e servidores dedicados.
+
+Para implantar um site no GitHub Pages, é necessário criar uma branch separada para os deploys, geralmente chamada de "gh-pages". É nessa branch que o site será criado e publicado.
+
+No caso deste projeto, a branch utilizada para deploys é a "[gh-pages](https://github.com/DescarTec/descartec-tcc/tree/gh-pages)" e o comando utilizado para iniciar o deploy é o seguinte: `ng deploy --base-href=https://descartec.github.io/descartec-tcc/`. É possível visualizar a atividade de deploys na página de "[deployments](https://github.com/DescarTec/descartec-tcc/deployments/activity_log?environment=github-pages)" do repositório. O site implantado pode ser acessado através do link https://descartec.github.io/descartec-tcc/.
+
