@@ -26,12 +26,10 @@ O desenvolvimento da aplicação web conta com o uso de diversas tecnologias, ta
 
 ## PRINCÍPIOS DE ARQUITETURA DE SOFTWARE UTILIZADOS 
 
-Durante o desenvolvimento do projeto, foram adotadas diversas boas práticas de desenvolvimento de software, como Clean Code, Domain-Driven Design (DDD) e Test-Driven Development (TDD).
+Durante o desenvolvimento do projeto, foram adotadas diversas boas práticas de desenvolvimento de software, como Clean Code, Domain-Driven Design (DDD).
 
 O Clean Code é uma abordagem que preza por um código claro, legível e fácil de ser mantido, facilitando a evolução e correção do código ao longo do tempo.
 
 O DDD, por sua vez, é uma abordagem que enfatiza a importância do domínio da aplicação e sua modelagem no processo de desenvolvimento, buscando uma arquitetura mais eficiente e escalável.
-
-Já o TDD é uma técnica de desenvolvimento que busca garantir a qualidade do código por meio da criação de testes automatizados antes mesmo do código ser implementado, permitindo uma abordagem mais assertiva e segura durante todo o processo de desenvolvimento.
 
 Com a adoção dessas práticas de desenvolvimento, foi possível garantir a qualidade e a robustez da aplicação desenvolvida, bem como facilitar sua manutenção e evolução ao longo do tempo.
