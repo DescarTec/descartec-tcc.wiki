@@ -111,21 +111,50 @@ Lembre-se de que para se conectar ao MySQL, é necessário que o serviço esteja
 # Desenvolvimento
 
 ## Certificados
-Para utilizar https é necessário instalar um certificado.
-Para criar um certificado autoassinado com OpenSSL, siga os seguintes passos:
+~~Para criar um certificado autoassinado com OpenSSL, siga os seguintes passos:
 Certifique-se de que o OpenSSL esteja instalado em sua máquina. Você pode verificar digitando o comando `openssl version` no terminal.
-Caso não tenha, você pode instalar a [página oficial do OpenSSL](https://www.openssl.org/source/). Execute o instalador e siga as instruções para concluir a instalação. Certifique-se de selecionar a opção "Adicionar OpenSSL à variável de ambiente PATH" durante o processo de instalação.
+Caso não tenha, você pode instalar a [página oficial do OpenSSL](https://www.openssl.org/source/). Execute o instalador e siga as instruções para concluir a instalação. Certifique-se de selecionar a opção "Adicionar OpenSSL à variável de ambiente PATH" durante o processo de instalação.~~
 
-Após a instalação, você deve adicionar o diretório onde o OpenSSL está instalado ao caminho do sistema para que ele possa ser acessado em qualquer diretório.
-Execute o seguinte comando para gerar a chave privada:
+~~Após a instalação, você deve adicionar o diretório onde o OpenSSL está instalado ao caminho do sistema para que ele possa ser acessado em qualquer diretório.~~
+~~Execute o seguinte comando para gerar a chave privada:
 `openssl genrsa -out server.key 2048`
 Este comando irá gerar uma chave privada com o nome "server.key" e o tamanho de 2048 bits.
 Em seguida, execute o seguinte comando para gerar o certificado autoassinado:
 `openssl req -new -x509 -sha256 -key server.key -out server.crt -days 3650`
 Este comando irá criar um certificado autoassinado com o nome "server.crt" que será válido por 10 anos (3650 dias).
-Após isto, executar o seguite comando:
-`openssl pkcs12 -export -out server.pfx -inkey server.key -in server.crt`
-isto irá gerar o arquivo server.pfx que será usado na nossa aplicação. Estamos configurados para receber este certificado no diretório `"...\descartec-tcc\backend\DescarTec.Api\server.pfx"`
+Após isto, executar o seguite comando:~~
+~~`openssl pkcs12 -export -out server.pfx -inkey server.key -in server.crt`
+isto irá gerar o arquivo server.pfx que será usado na nossa aplicação. Estamos configurados para receber este certificado no diretório `"...\descartec-tcc\backend\DescarTec.Api\server.pfx"`~~
+
+<br> Para utilizar https na api é necessário instalar um certificado e para que o front utilize-o é necessário utilizar um certificado que não seja auto-assinado.<br>
+E para isso no projeto está sendo usado o [Let’s Encrypt](https://letsencrypt.org/pt-br/):
+```
+sudo snap install --classic certbot
+sudo ln -s /snap/bin/certbot /usr/bin/certbot
+sudo certbot certonly --standalone
+``` 
+no Let’s Encrypt é necessário ter um domínio e para isso utilizamos a plataforma [NoIp](https://my.noip.com) utilizando o descartec-api.ddns.net 
+também é necessário que nenhum outro serviço esteja sendo executado na porta :80 
+
+e executando o seguinte comando é possivel gerar um certificado server.pfx
+`openssl pkcs12 -inkey cert/privkey.pem -in fullchain.cert -export -out server.pfx `
+para então referenciar na Program.cs 
+```
+builder.Services.Configure<KestrelServerOptions>(options =>
+{
+
+    var crt = "path/server.pfx"; // Docker
+
+    var cert = new X509Certificate2(crt, "senha");
+
+    options.Listen(IPAddress.Any, portaHttp); // http
+    options.Listen(IPAddress.Any, portaHttps, listenOptions => // https
+    {
+        listenOptions.UseHttps(cert);
+    });
+});
+```
+
 
 ## Design-Pattern
 Em nosso projeto, utilizamos uma abordagem baseada no Domain Driven Design (DDD), que tem como objetivo principal desenvolver uma modelagem de domínio rico e complexo. A arquitetura é dividida em camadas distintas, sendo a camada do Controller exclusivamente responsável por receber e devolver os dados na forma esperada. A camada do Service é responsável por implementar toda a lógica de negócio específica do domínio, enquanto a camada do Repository é responsável por fornecer uma infraestrutura técnica para persistir os dados do domínio.
