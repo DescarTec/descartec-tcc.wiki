@@ -111,9 +111,9 @@ Lembre-se de que para se conectar ao MySQL, é necessário que o serviço esteja
 # Desenvolvimento
 
 ## Certificados
-~~Para criar um certificado autoassinado com OpenSSL, siga os seguintes passos:
+~~Para criar um certificado autoassinado com OpenSSL, siga os seguintes passos:~~
 Certifique-se de que o OpenSSL esteja instalado em sua máquina. Você pode verificar digitando o comando `openssl version` no terminal.
-Caso não tenha, você pode instalar a [página oficial do OpenSSL](https://www.openssl.org/source/). Execute o instalador e siga as instruções para concluir a instalação. Certifique-se de selecionar a opção "Adicionar OpenSSL à variável de ambiente PATH" durante o processo de instalação.~~
+Caso não tenha, você pode instalar a [página oficial do OpenSSL](https://www.openssl.org/source/). Execute o instalador e siga as instruções para concluir a instalação. Certifique-se de selecionar a opção "Adicionar OpenSSL à variável de ambiente PATH" durante o processo de instalação.
 
 ~~Após a instalação, você deve adicionar o diretório onde o OpenSSL está instalado ao caminho do sistema para que ele possa ser acessado em qualquer diretório.~~
 ~~Execute o seguinte comando para gerar a chave privada:
