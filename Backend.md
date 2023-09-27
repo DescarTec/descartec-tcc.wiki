@@ -75,8 +75,8 @@ Após a instalação correta de todas as dependências poderá executar o projet
 Aqui vai uma breve explicação sobre o nosso docker-compose.yml
 
 A versão usada do Docker Compose é a 3.
-Há dois serviços definidos: "dotnet-sdk" e "descartecbase".
-O serviço "dotnet-sdk" é baseado em uma imagem existente do Docker e tem um nome de container definido como "descartecapi". Ele expõe a porta 80 do contêiner e a mapeia para a porta 5004 do host, e o mesmo acontece com a porta 443 para 5005. Também tem um volume definido, que mapeia a pasta "Properties" do host para a pasta "/usr/share/app/Properties" do contêiner.
+Há dois serviços definidos: "descartecapi" e "descartecbase".
+O serviço "descartecapi" é baseado em uma imagem existente do Docker e tem um nome de container definido como "descartecapi". Ele expõe a porta 80 do contêiner e a mapeia para a porta 5004 do host, e o mesmo acontece com a porta 443 para 5005. Também tem um volume definido, que mapeia a pasta "Properties" do host para a pasta "/usr/share/app/Properties" do contêiner.
 O serviço "descartecbase" é criado a partir de um Dockerfile definido localmente e tem um nome de container definido como "descartecdb". Ele expõe a porta 3308 do contêiner e a mapeia para a porta 3309 do host. Também tem um volume definido, que mapeia a pasta ".mysql-data/_data" do host para a pasta "/var/lib/mysql" do contêiner. Além disso, ele possui variáveis de ambiente definidas para configurar o banco de dados MySQL que será executado dentro do contêiner.
 Uma rede externa chamada "descartec-network" é definida para que os contêineres possam se comunicar entre si.
 O comando "restart: unless-stopped" é definido para que os contêineres sejam reiniciados automaticamente, a menos que sejam explicitamente parados ou removidos.
