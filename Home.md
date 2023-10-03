@@ -24,7 +24,13 @@ O desenvolvimento da aplicação web conta com o uso de diversas tecnologias, ta
  - **Cadastro de usuário**: o usuário pode criar uma conta na aplicação para receber as notificações personalizadas e salvar suas informações para facilitar o descarte de resíduos.
  - **Consulta de informações**: a aplicação disponibiliza informações úteis sobre os tipos de resíduos e como descartá-los corretamente, além de dicas para o descarte consciente.
 
+## DESENHO DE ARQUITETURA 
+
+
 ## PRINCÍPIOS DE ARQUITETURA DE SOFTWARE UTILIZADOS 
+
+![Arquitetura drawio](https://github.com/DescarTec/descartec-tcc/assets/78824150/db8a91a0-e25c-4100-9b4d-ec8f7b944084)
+
 
 Durante o desenvolvimento do projeto, foram adotadas diversas boas práticas de desenvolvimento de software, como Clean Code, Domain-Driven Design (DDD).
 
