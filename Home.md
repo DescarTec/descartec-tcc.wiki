@@ -26,7 +26,7 @@ O desenvolvimento da aplicação web conta com o uso de diversas tecnologias, ta
 
 ## DESENHO DE ARQUITETURA 
 
-![Arquitetura drawio](https://github.com/DescarTec/descartec-tcc/assets/78824150/db8a91a0-e25c-4100-9b4d-ec8f7b944084)
+![Arquitetura drawio](https://github.com/DescarTec/descartec-tcc/assets/78824150/e7f72b3e-df2a-4e5a-8d00-b0cc74039263)
 
 
 ## PRINCÍPIOS DE ARQUITETURA DE SOFTWARE UTILIZADOS 
